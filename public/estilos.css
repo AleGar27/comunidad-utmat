@@ -40,7 +40,7 @@ body {
   padding: 0 24px;
 }
 
-/* 1. HEADER Y LOGO DE ALTA VISIBILIDAD */
+/* 1. HEADER Y LOGO */
 .top-header {
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   color: var(--white);
@@ -312,66 +312,10 @@ body {
   transform: translateY(-2px);
 }
 
-/* 4. Categorías */
-.explora-categorias { padding: 16px 0 28px 0; }
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
+/* 4. Buscador y Filtros */
+.seccion-busqueda { padding-bottom: 16px; }
 
 .section-header h2 { font-size: 20px; font-weight: 800; }
-
-.link-ver-todas {
-  color: var(--morado-brand);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-.grid-categorias {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 14px;
-}
-
-.cat-card {
-  background: var(--white);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.cat-card:hover, .cat-card.active {
-  border-color: var(--morado-brand);
-  background: #f5f3ff;
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-sm);
-}
-
-.cat-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  background: #f1f5f9;
-}
-
-.cat-card span { font-size: 13px; font-weight: 700; text-align: center; }
-
-/* 5. Buscador */
-.seccion-busqueda { padding-bottom: 24px; }
 
 .bar-busqueda-wrapper {
   background: var(--white);
@@ -403,6 +347,7 @@ body {
   background: transparent;
   outline: none;
   font-size: 14px;
+  font-family: inherit;
 }
 
 .selects-filters { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -416,6 +361,59 @@ body {
   font-size: 13.5px;
   font-weight: 600;
   outline: none;
+  font-family: inherit;
+}
+
+/* 5. GRID DE DESPLEGABLES DE CATEGORÍA */
+.grid-categorias-selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.select-cat-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-categoria-btn {
+  width: 100%;
+  height: 60px;
+  padding: 0 20px;
+  background-color: var(--white);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%230b1727' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+  transition: all 0.2s ease;
+}
+
+.select-categoria-btn:hover, 
+.select-categoria-btn:focus {
+  border-color: var(--morado-brand);
+  background-color: #f5f3ff;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.select-categoria-btn option {
+  background: var(--white);
+  color: var(--text-dark);
+  font-weight: 600;
+  padding: 10px;
 }
 
 /* 6. Layout Main Split */
@@ -463,20 +461,6 @@ body {
 }
 
 .card-thumb { width: 100%; height: 100%; object-fit: cover; }
-
-.status-pill {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 12px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-}
-
-.status-open { background: #dcfce7; color: #166534; }
-.status-closed { background: #fee2e2; color: #991b1b; }
 
 .verified-badge {
   position: absolute;
@@ -619,58 +603,36 @@ body {
   flex-wrap: wrap;
 }
 
-.stars-gold { color: #f59e0b; font-size: 16px; }
+.stars-gold { color: #f59e0b; font-size: 16px; letter-spacing: 2px; }
 .score { font-size: 15px; font-weight: 800; }
 .reviews-count { font-size: 13px; color: var(--text-muted); }
 
 .promo-banner-detail {
   background: #dcfce7;
   color: #15803d;
-  padding: 10px 14px;
-  border-radius: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
   font-size: 13px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   border: 1px solid #86efac;
+  line-height: 1.4;
 }
 
 .detail-location { font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px; }
 
-.attributes-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-
-.chip { background: #f1f5f9; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-.chip-verified { background: #e0f2fe; color: #0369a1; }
-.chip-swap { background: #fef3c7; color: #92400e; }
-.chip-urgent { background: #fee2e2; color: #991b1b; }
-
-.portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-
-.portfolio-img {
-  width: 100%;
-  height: 110px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
+.phone-number { 
+  font-size: 20px; 
+  font-weight: 800; 
+  color: var(--morado-brand); 
+  margin-bottom: 14px; 
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-
-.detail-section { border-top: 1px solid var(--border-color); padding-top: 18px; margin-top: 18px; }
-
-.detail-section h4 {
-  font-size: 12px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  letter-spacing: 0.8px;
-  font-weight: 800;
-}
-
-.desc-full { font-size: 14.5px; line-height: 1.6; margin-bottom: 8px; }
-.desc-sub { font-size: 13px; color: var(--text-muted); }
-
-.phone-number { font-size: 18px; font-weight: 800; color: var(--morado-brand); margin-bottom: 12px; }
 
 .contact-buttons-group {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
   margin-bottom: 12px;
 }
@@ -678,12 +640,12 @@ body {
 .secondary-actions-group { display: flex; flex-direction: column; gap: 10px; }
 
 .btn-action {
-  padding: 12px 18px;
+  padding: 14px 18px;
   border-radius: 12px;
   text-align: center;
   text-decoration: none;
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 14px;
   border: none;
   cursor: pointer;
   display: flex;
@@ -692,6 +654,7 @@ body {
   gap: 8px;
   transition: all 0.25s ease;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  width: 100%;
 }
 
 .btn-action:hover {
@@ -699,73 +662,146 @@ body {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
-.btn-call { background: #0f172a; color: #ffffff; }
-.btn-call:hover { background: #1e293b; }
-
 .btn-whatsapp { background: #10b981; color: #ffffff; }
 .btn-whatsapp:hover { background: #059669; }
 
-.btn-share { background: #4f46e5; color: #ffffff; width: 100%; }
+.btn-share { background: #4f46e5; color: #ffffff; }
 .btn-share:hover { background: #4338ca; }
 
-.btn-maps { background: #e11d48 !important; color: #ffffff !important; width: 100%; }
+.btn-maps { background: #e11d48 !important; color: #ffffff !important; }
 .btn-maps:hover { background: #be123c !important; }
 
-/* Opiniones y Formularios */
-.opinion-card {
-  background: #f8fafc;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
-  margin-bottom: 10px;
+/* SECCIÓN Y FORMULARIO DE CALIFICACIONES (ESTILOS RESTAURADOS) */
+.detail-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
 }
 
-.opinion-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12.5px; }
-.stars-sm { color: #f59e0b; }
-.opinion-text { font-size: 13px; }
+.detail-section h4 {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
 
 .form-calificar-box {
-  background: #f1f5f9;
-  padding: 16px;
-  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 18px;
   margin-top: 16px;
 }
 
-.form-calificar-box h5 { margin-bottom: 10px; font-size: 14px; }
-
-.check-container { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 10px; }
-
-.stars-picker { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; }
-
-.estrellas-rating { display: flex; flex-direction: row-reverse; }
-.estrellas-rating input { display: none; }
-.estrellas-rating label { font-size: 22px; color: #cbd5e1; cursor: pointer; }
-
-.estrellas-rating label:hover,
-.estrellas-rating label:hover ~ label,
-.estrellas-rating input:checked ~ label { color: #f59e0b; }
+.form-calificar-box h5 {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
 
 .input-light {
   width: 100%;
   padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
-  margin-bottom: 8px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 13.5px;
+  margin-bottom: 12px;
+  outline: none;
+  background: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.input-light:focus {
+  border-color: var(--morado-brand);
+}
+
+.stars-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* Estrellas Interactivas con CSS */
+.estrellas-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.estrellas-rating input {
+  display: none;
+}
+
+.estrellas-rating label {
+  font-size: 24px;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  padding: 0 2px;
+}
+
+.estrellas-rating label:hover,
+.estrellas-rating label:hover ~ label,
+.estrellas-rating input:checked ~ label {
+  color: #f59e0b;
 }
 
 .btn-submit-review {
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   background: var(--morado-brand);
-  color: var(--white);
+  color: #ffffff;
   border: none;
-  border-radius: 8px;
-  font-weight: 700;
+  border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 13.5px;
   cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 4px;
 }
 
-/* Footer Institucional Azul Oscuro */
+.btn-submit-review:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+.opinion-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.opinion-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.stars-sm {
+  color: #f59e0b;
+  font-size: 12px;
+}
+
+.opinion-text {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+/* Footer Institucional */
 .footer-institucional {
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   color: #ffffff;
@@ -783,7 +819,7 @@ body {
   height: 50px;
 }
 
-/* SISTEMA DE NOTIFICACIONES ELEGANTES (TOAST INFERIOR) */
+/* SISTEMA DE NOTIFICACIONES TOAST */
 #toast-container {
   position: fixed;
   bottom: 24px;
@@ -822,9 +858,6 @@ body {
 .toast-exito { border-left: 4px solid #10b981; }
 .toast-advertencia { border-left: 4px solid #f59e0b; }
 .toast-error { border-left: 4px solid #ef4444; }
-
-.toast-icon { font-size: 18px; }
-.toast-text { letter-spacing: -0.2px; }
 
 @media (max-width: 1024px) {
   .hero-card { grid-template-columns: 1fr; }

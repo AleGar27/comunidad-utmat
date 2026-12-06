@@ -1,26 +1,26 @@
 const mongoose = require('mongoose');
 
-const CalificacionSchema = new mongoose.Schema({
-  nombreUsuario: { type: String, default: 'Cliente Verificado' },
-  estrellas: { type: Number, required: true, min: 1, max: 5 },
+const calificacionSchema = new mongoose.Schema({
+  nombreUsuario: { type: String, default: 'Comunidad UTMAT' },
+  puntuacion: { type: Number, required: true, min: 1, max: 5 },
   comentario: { type: String, default: '' },
   fecha: { type: Date, default: Date.now }
 });
 
-const PadreSchema = new mongoose.Schema({
-  nombrePadre: { type: String, required: true },
-  nombreAlumno: { type: String, required: true },
-  grupo: { type: String, required: true },
-  telefono: { type: String, required: true },
-  oficio: { type: String, required: true },
-  categoria: { type: String, default: 'Servicio' },
+const padreSchema = new mongoose.Schema({
+  nombreProveedor: { type: String, required: true, trim: true },
+  categoria: { type: String, required: true, trim: true },
+  oficio: { type: String, required: true, trim: true },
   descripcion: { type: String, default: '' },
-  ubicacion: { type: String, default: 'Aguascalientes' },
-  googleMapsUrl: { type: String, default: '' },
-  redesSociales: { type: String, default: '' },
-  autorizaDirectorio: { type: Boolean, default: true },
+  telefono: { type: String, default: '' },
+  direccion: { type: String, default: 'Aguascalientes' },
+  promocionUTMAT: { type: String, default: '' },
+  imagenPrincipal: { type: String, default: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=500&q=80' },
   verificado: { type: Boolean, default: false },
-  calificaciones: [CalificacionSchema]
-}, { timestamps: true });
+  calificaciones: [calificacionSchema]
+}, { 
+  timestamps: true 
+});
 
-module.exports = mongoose.model('Padre', PadreSchema);
+// Forzamos el tercer parámetro a 'padres' para vincular correctamente la colección en MongoDB
+module.exports = mongoose.model('Padre', padreSchema, 'padres');

@@ -24,11 +24,11 @@
       </div>
       
       <nav class="top-nav">
-        <a href="#" class="nav-link active" onclick="filtrarCategoria('todos')">🏠 Inicio</a>
+        <a href="#" class="nav-link active" onclick="limpiarFiltrosTotal(event)">🏠 Inicio</a>
         <a href="#destacado-semana" class="nav-link">⭐ Destacado</a>
         <a href="#explora-categorias" class="nav-link">📂 Categorías</a>
         <a href="#" class="nav-link" id="btnFavoritos" onclick="mostrarFavoritos(event)">🤍 Favoritos <span id="favCount">(0)</span></a>
-        <a href="/admin" class="nav-link nav-admin-link">⚙️ Admin</a>
+        <a href="/logout" class="nav-link">🚪 Salir</a>
       </nav>
     </div>
   </header>
@@ -57,18 +57,17 @@
     </div>
   </section>
 
-  <!-- 3. TALENTO DESTACADO DEL MES -->
+  <!-- 3. TALENTO DESTACADO DE LA SEMANA -->
   <section class="seccion-destacado" id="destacado-semana">
     <div class="section-container">
       <div class="destacado-banner-card">
-        <div class="destacado-badge-tag">🏆 TALENTO DESTACADO DEL MES</div>
+        <div class="destacado-badge-tag">🏆 TALENTO DESTACADO DE LA SEMANA</div>
         <div class="destacado-grid">
           <div class="destacado-info">
             <h2>🛠️ Mantenimiento Técnico & PC "Express UTMAT"</h2>
-            <p class="destacado-p">Líder en recomendaciones esta semana. Excelente servicio técnico especializado con descuento especial para la comunidad universitaria.</p>
+            <p class="destacado-p">Líder en recomendaciones esta semana. Excelente servicio técnico especializado para la comunidad universitaria.</p>
             <div class="destacado-features">
               <span class="feat-pill">⭐ 5.0 (24 Opiniones)</span>
-              <span class="feat-pill promo-pill">🎁 15% Dto. con credencial UTMAT</span>
               <span class="feat-pill urgent-pill">⚡ Atención el mismo día</span>
             </div>
           </div>
@@ -82,46 +81,14 @@
     </div>
   </section>
 
-  <!-- 4. Categorías con Iconos -->
-  <section class="explora-categorias" id="explora-categorias">
+  <!-- 4. Título y Buscador -->
+  <section class="seccion-busqueda" id="explora-categorias">
     <div class="section-container">
-      <div class="section-header">
+      
+      <div class="section-header" style="margin-bottom: 12px;">
         <h2>📊 Explora por categoría</h2>
-        <a href="#" onclick="filtrarCategoria('todos')" class="link-ver-todas">Ver todas &rarr;</a>
       </div>
 
-      <div class="grid-categorias">
-        <button class="cat-card active" data-cat="todos" onclick="filtrarCategoria('todos')">
-          <div class="cat-icon cat-all">🌐</div>
-          <span>Todas</span>
-        </button>
-        <button class="cat-card" data-cat="Servicio" onclick="filtrarCategoria('Servicio')">
-          <div class="cat-icon cat-serv">🤝</div>
-          <span>Servicios generales</span>
-        </button>
-        <button class="cat-card" data-cat="Oficio" onclick="filtrarCategoria('Oficio')">
-          <div class="cat-icon cat-ofi">🛠️</div>
-          <span>Oficios</span>
-        </button>
-        <button class="cat-card" data-cat="Comercio o negocio" onclick="filtrarCategoria('Comercio o negocio')">
-          <div class="cat-icon cat-com">🏪</div>
-          <span>Negocios / Productos</span>
-        </button>
-        <button class="cat-card" data-cat="Profesión" onclick="filtrarCategoria('Profesión')">
-          <div class="cat-icon cat-prof">🎓</div>
-          <span>Servicios profesionales</span>
-        </button>
-        <button class="cat-card" data-cat="Otra" onclick="filtrarCategoria('Otra')">
-          <div class="cat-icon cat-otr">📦</div>
-          <span>Otros y más</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Buscador y Filtros (Sin chips inferiores) -->
-  <section class="seccion-busqueda">
-    <div class="section-container">
       <div class="bar-busqueda-wrapper">
         <div class="input-search-box">
           <span class="search-icon">🔍</span>
@@ -129,28 +96,70 @@
         </div>
 
         <div class="selects-filters">
-          <select id="selectCategoriaFilter" onchange="cambiarSelectCategoria(this.value)">
-            <option value="todos">Todas las categorías</option>
-            <option value="Oficio">🛠️ Oficios</option>
-            <option value="Profesión">🎓 Servicios profesionales</option>
-            <option value="Servicio">🤝 Servicios generales</option>
-            <option value="Comercio o negocio">🏪 Negocios y Comercio</option>
-            <option value="Otra">📦 Otras áreas</option>
-          </select>
-
-          <select id="selectRatingMin" onchange="aplicarFiltros()">
-            <option value="0">⭐ Todas las estrellas</option>
-            <option value="4">⭐ 4.0 o más</option>
-            <option value="4.5">⭐ 4.5 o más</option>
-            <option value="5">⭐ 5.0 (Excelente)</option>
-          </select>
-
           <select id="selectOrdenFilter" onchange="aplicarFiltros()">
             <option value="recientes">Más recientes</option>
             <option value="rating">Mejor calificados ★</option>
             <option value="az">Nombre A-Z</option>
           </select>
         </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. Categorías Desplegables Tipo Botón (5 opciones cortas por apartado) -->
+  <section class="explora-categorias" style="padding-top: 0; padding-bottom: 24px;">
+    <div class="section-container">
+      <div class="grid-categorias-selects">
+        
+        <!-- Desplegable Oficios -->
+        <div class="select-cat-wrapper">
+          <select id="selectOficios" class="select-categoria-btn" onchange="filtrarSubcategoria(this.value, 'Oficio')">
+            <option value="" selected disabled hidden>🛠️ Oficios</option>
+            <option value="Fontanería">🔧 Fontanería</option>
+            <option value="Electricidad">⚡ Electricidad</option>
+            <option value="Ferretería">🔨 Ferretería</option>
+            <option value="Mecánica">🚗 Mecánica</option>
+            <option value="Carpintería">🪵 Carpintería</option>
+          </select>
+        </div>
+
+        <!-- Desplegable Negocios -->
+        <div class="select-cat-wrapper">
+          <select id="selectNegocios" class="select-categoria-btn" onchange="filtrarSubcategoria(this.value, 'Negocio')">
+            <option value="" selected disabled hidden>🏪 Negocios</option>
+            <option value="Comida">🍳 Comida</option>
+            <option value="Barbería">✂️ Barbería</option>
+            <option value="Papelería">📄 Papelería</option>
+            <option value="Abarrotes">🛒 Abarrotes</option>
+            <option value="Lavandería">🧺 Lavandería</option>
+          </select>
+        </div>
+
+        <!-- Desplegable Productos -->
+        <div class="select-cat-wrapper">
+          <select id="selectProductos" class="select-categoria-btn" onchange="filtrarSubcategoria(this.value, 'Producto')">
+            <option value="" selected disabled hidden>🛍️ Productos</option>
+            <option value="Ropa">👗 Ropa</option>
+            <option value="Electrónica">🎧 Electrónica</option>
+            <option value="Postres">🍰 Postres</option>
+            <option value="Regalos">🎨 Regalos</option>
+            <option value="Cosméticos">🧴 Cosméticos</option>
+          </select>
+        </div>
+
+        <!-- Desplegable Servicios Profesionales -->
+        <div class="select-cat-wrapper">
+          <select id="selectProfesionales" class="select-categoria-btn" onchange="filtrarSubcategoria(this.value, 'Profesión')">
+            <option value="" selected disabled hidden>🎓 Servicios profesionales</option>
+            <option value="Legal">⚖️ Legal</option>
+            <option value="Contabilidad">📊 Contabilidad</option>
+            <option value="Diseño">🎨 Diseño</option>
+            <option value="Programación">💻 Programación</option>
+            <option value="Asesorías">📚 Asesorías</option>
+          </select>
+        </div>
+
       </div>
     </div>
   </section>
