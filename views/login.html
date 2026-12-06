@@ -9,11 +9,15 @@
   <meta name="robots" content="index, follow">
   <link rel="stylesheet" href="/estilos.css">
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      margin: 0;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       padding: 20px;
     }
@@ -21,6 +25,7 @@
       background: #ffffff;
       width: 100%;
       max-width: 440px;
+      margin: auto;
       border-radius: 24px;
       padding: 40px 36px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
@@ -119,15 +124,52 @@
     <form id="loginForm">
       <div class="form-group">
         <label for="nombre">Nombre completo:</label>
-        <input type="text" id="nombre" placeholder="Ej. Omar Montañez" required>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej. Omar Montañez" required>
       </div>
 
       <div class="form-group">
         <label for="correo">Correo Institucional</label>
-        <input type="email" id="correo" placeholder="matricula@utma.edu.mx" required>
+        <input type="email" id="correo" name="correo" placeholder="matricula@utma.edu.mx" required>
       </div>
 
       <button type="submit" class="btn-login">Ingresar al Directorio →</button>
     </form>
 
-    <span class="badge-seguridad">🔒 Acceso
+    <span class="badge-seguridad">🔒 Acceso exclusivo para comunidad @utma.edu.mx</span>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const errorBox = document.getElementById('errorBox');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.style.display = 'none';
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+
+      try {
+        const res = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, correo })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          errorBox.textContent = data.error || 'No se pudo iniciar sesión.';
+          errorBox.style.display = 'block';
+          return;
+        }
+
+        window.location.href = data.redirect || '/';
+      } catch (err) {
+        errorBox.textContent = 'Error de conexión con el servidor. Intenta de nuevo.';
+        errorBox.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
