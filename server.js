@@ -18,7 +18,21 @@ mongoose.connect(process.env.MONGODB_URI)
 // Permitir rastreo de motores de búsqueda (Google)
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
-  res.send('User-agent: *\nAllow: /\n');
+  res.send('User-agent: *\nAllow: /\nSitemap: https://comunidad-utmat.duckdns.org/sitemap.xml\n');
+});
+
+// Sitemap XML para Google Search Console
+app.get('/sitemap.xml', (req, res) => {
+  res.header('Content-Type', 'application/xml');
+  res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://comunidad-utmat.duckdns.org/login</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>`);
 });
 
 // Middlewares
