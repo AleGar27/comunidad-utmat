@@ -15,6 +15,12 @@ mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('✅ Conectado exitosamente a MongoDB'))
   .catch(err => console.error('❌ Error al conectar a MongoDB:', err));
 
+// Permitir rastreo de motores de búsqueda (Google)
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send('User-agent: *\nAllow: /\n');
+});
+
 // Middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
