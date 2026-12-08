@@ -106,6 +106,7 @@ app.get('/', verificarSesion, (req, res) => {
 
 // API del directorio
 const padresRoutes = require('./routes/padres');
+app.use('/api/proveedores', verificarSesion, padresRoutes);
 app.use('/api/padres', verificarSesion, padresRoutes);
 
 app.listen(PORT, () => {
